@@ -103,8 +103,8 @@
     <section class="card" id="android">
       <h2>Android <span class="badge">App đầy đủ</span></h2>
       <p>Đo cả ngoài trời lẫn trong nhà (máy chạy bộ), chạy nền khi khóa màn hình.</p>
-      <a class="btn primary" href="https://github.com/minhngdc/steppy-download/releases/latest/download/Steppy.apk">Tải Steppy cho Android</a>
-      <p class="note">APK 0.4.1 · Android 7 trở lên. <a href="https://steppy-bbce4.web.app/">Mở bản web 0.4.2</a></p>
+      <a class="btn primary" id="android-download" href="https://github.com/minhngdc/steppy-download/releases/download/v0.4.1/Steppy.apk">Tải Steppy cho Android</a>
+      <p class="note">APK <span id="android-version">0.4.1</span> · Android 7 trở lên. <a href="https://steppy-bbce4.web.app/">Mở bản web</a></p>
       <ol>
         <li>Bấm nút trên, chờ tải xong rồi mở file <b>Steppy.apk</b>.</li>
         <li>Nếu máy hỏi, bật <b>Cho phép cài ứng dụng từ nguồn này</b> cho trình duyệt.</li>
@@ -152,6 +152,24 @@
     <footer>Steppy · 2026 · <a href="privacy.html">Quyền riêng tư</a></footer>
   </main>
   <script>
+    async function useLatestAndroidRelease() {
+      const versionLabel = document.getElementById('android-version');
+      try {
+        const response = await fetch('https://api.github.com/repos/minhngdc/steppy-download/releases/latest');
+        if (!response.ok) return;
+        const release = await response.json();
+        const match = /^v(\d+\.\d+\.\d+)$/.exec(release.tag_name);
+        if (!match || !release.assets.some(asset => asset.name === 'Steppy.apk')) return;
+        if (match[1].localeCompare(versionLabel.textContent, 'en', { numeric: true }) < 0) return;
+        document.getElementById('android-download').href =
+          'https://github.com/minhngdc/steppy-download/releases/download/' + release.tag_name + '/Steppy.apk';
+        versionLabel.textContent = match[1];
+      } catch {
+        // The packaged download stays available if GitHub cannot be reached.
+      }
+    }
+    useLatestAndroidRelease();
+
     // Dán link công khai của TestFlight vào đây khi có (dạng https://testflight.apple.com/join/XXXXXXXX).
     var TESTFLIGHT_URL = '';
     if (TESTFLIGHT_URL) {
