@@ -33,8 +33,8 @@
       <li><b>Tài khoản:</b> Steppy tạo một tài khoản ẩn danh khi bạn mở app. Nếu bạn chọn sao lưu, Steppy lưu thêm email và mật khẩu đăng nhập (mật khẩu do Firebase Authentication quản lý, nhóm không xem được).</li>
       <li><b>Hồ sơ:</b> biệt danh trong game (không cần tên thật), bạn biết Steppy qua kênh nào, xác nhận đủ 18 tuổi và thời điểm bạn đồng ý điều khoản.</li>
       <li><b>Kết quả buổi đi bộ:</b> quãng đường ngoài trời và trong nhà, số bước, một vài chỉ số kiểm tra tính hợp lệ (ví dụ tốc độ quá nhanh, vị trí giả lập) và thời điểm buổi đi.</li>
-      <li><b>Dữ liệu trong game:</b> xu, công trình, đội, nhiệm vụ, nhật ký đột kích và đơn mua (nếu có).</li>
-      <li>Khi thanh toán qua quỹ MoMo, Steppy lưu mã đơn, gói, số tiền, trạng thái và thông tin đối soát giao dịch. Liên kết góp quỹ mở dịch vụ của MoMo.</li>
+      <li><b>Dữ liệu trong game:</b> xu, công trình, nhiệm vụ, vé và kết quả giải chạy, nhật ký đột kích và đơn mua (nếu có). Khi bạn điền thông tin nhận e-certificate, Steppy lưu tên in trên chứng nhận và email nhận chứng nhận.</li>
+      <li>Bạn chuyển tiền riêng đến tài khoản trên mã VietQR của đơn. Steppy lưu mã đơn, gói, số tiền, trạng thái và mã giao dịch dùng để đối soát. Chỉ người mua và quản trị viên được xem đơn tương ứng.</li>
       <li><b>Sự kiện sử dụng:</b> tên các thao tác chính trong app (ví dụ hoàn tất đăng ký, mở cửa hàng) kèm thời điểm, để nhóm đo lường thử nghiệm.</li>
       <li><b>Mã thông báo đẩy:</b> chỉ khi bạn cho phép thông báo, để nhận loại thông báo bạn đã chọn. Bạn có thể bật lời nhắc đi bộ trong Tài khoản.</li>
     </ul>
@@ -44,7 +44,7 @@
 
     <h2>3. Mục đích sử dụng</h2>
     <ul>
-      <li>Tính quãng đường hợp lệ, cộng xu và vận hành game, đội và nhiệm vụ.</li>
+      <li>Tính quãng đường hợp lệ, cộng xu và vận hành game, nhiệm vụ, bảng xếp hạng và giải chạy; gửi e-certificate qua email bạn đã điền.</li>
       <li>Phát hiện gian lận đơn giản để giữ công bằng giữa người chơi.</li>
       <li>Đo lường kết quả thử nghiệm ở dạng tổng hợp.</li>
     </ul>
@@ -54,7 +54,7 @@
     <p>Dữ liệu được lưu trên Google Firebase (Authentication, Cloud Firestore, Cloud Messaging, Hosting). Google xử lý dữ liệu này với vai trò nhà cung cấp hạ tầng cho Steppy.</p>
 
     <h2>5. Xóa tài khoản và dữ liệu</h2>
-    <p>Trong app, vào mục <b>Tài khoản</b> và chọn <b>Xóa tài khoản và dữ liệu</b>. Steppy xóa hồ sơ, lịch sử buổi đi, dữ liệu game và tài khoản đăng nhập của bạn, đồng thời đưa bạn ra khỏi đội. Nhật ký sự kiện sử dụng chỉ còn gắn với mã tài khoản ẩn danh đã xóa. Nhật ký đột kích có thể còn biệt danh của bạn. Bản 0.4.2 ẩn tên trên đơn khi xóa tài khoản và giữ thông tin giao dịch để đối soát. Muốn xóa cả các phần này, hoặc nếu bạn không mở được app, hãy liên hệ nhóm theo mục 7.</p>
+    <p>Trong app, vào mục <b>Tài khoản</b> và chọn <b>Xóa tài khoản và dữ liệu</b>. Steppy xóa hồ sơ, lịch sử buổi đi, dữ liệu game và tài khoản đăng nhập của bạn, Nhật ký sự kiện sử dụng chỉ còn gắn với mã tài khoản ẩn danh đã xóa. Nhật ký đột kích có thể còn biệt danh của bạn. Steppy ẩn tên trên đơn khi xóa tài khoản và giữ thông tin giao dịch để đối soát. Muốn xóa cả các phần này, hoặc nếu bạn không mở được app, hãy liên hệ nhóm theo mục 7.</p>
 
     <h2>6. Độ tuổi</h2>
     <p>Steppy dành cho người từ 18 tuổi trở lên. Bạn cần xác nhận điều này khi tạo hồ sơ.</p>
