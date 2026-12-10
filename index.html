@@ -170,6 +170,47 @@
     }
     useLatestAndroidRelease();
 
+    // Đếm lượt mở link và bấm nút tải (ẩn danh) để đo "mở link → đăng ký" trong dashboard.
+    // Ghi vào Firestore linkClicks: src (nguồn trong link, ví dụ ?src=facebook_group), action, vid (mã ngẫu nhiên
+    // của trình duyệt, không gắn tài khoản), ts (giờ máy chủ). Không ghi IP, vị trí hay thông tin cá nhân.
+    // Khóa web Firebase không để trong git: scripts/xuat_trang_tai.ps1 chèn từ firebase.production.json lúc xuất trang.
+    // Còn chỗ giữ chỗ (mở thẳng từ repo) thì không đếm.
+    var STEPPY_LINK = { project: 'steppy-bbce4', key: 'AIzaSyBAfjAWapjQQAyduYDcQp3sm9AEOGLMFb8' };
+    var linkSrc = (function () {
+      var q = new URLSearchParams(location.search);
+      var v = (q.get('src') || q.get('utm_source') || (document.referrer ? 'referrer' : 'truc_tiep')).toLowerCase();
+      return v.replace(/[^a-z0-9_-]/g, '').slice(0, 32) || 'khac';
+    })();
+    var linkVid = (function () {
+      try {
+        var v = localStorage.getItem('steppy-vid');
+        if (!v) { v = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('steppy-vid', v); }
+        return v.slice(0, 32);
+      } catch (e) { return 'na-' + Math.random().toString(36).slice(2, 12); }
+    })();
+    function trackLink(action) {
+      if (STEPPY_LINK.key.indexOf('__') === 0) return;
+      try {
+        var base = 'projects/' + STEPPY_LINK.project + '/databases/(default)/documents';
+        var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        var body = JSON.stringify({ writes: [{
+          update: { name: base + '/linkClicks/' + id, fields: {
+            src: { stringValue: linkSrc }, action: { stringValue: action }, vid: { stringValue: linkVid } } },
+          updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }],
+          currentDocument: { exists: false } }] });
+        fetch('https://firestore.googleapis.com/v1/' + base + ':commit?key=' + STEPPY_LINK.key,
+          { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+      } catch (e) { /* Không đếm được thì trang vẫn chạy bình thường. */ }
+    }
+    trackLink('visit');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      if (a.id === 'android-download') trackLink('android');
+      else if (a.id === 'tf-link') trackLink('ios');
+      else if ((a.href || '').indexOf('steppy-bbce4.web.app') >= 0) trackLink('web');
+    });
+
     // Dán link công khai của TestFlight vào đây khi có (dạng https://testflight.apple.com/join/XXXXXXXX).
     var TESTFLIGHT_URL = '';
     if (TESTFLIGHT_URL) {
